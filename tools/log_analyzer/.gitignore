@@ -1,0 +1,13 @@
+# Only these checked-in, generated logs are public test data.
+!fixtures/g2_session.log
+!fixtures/g3_candidate.log
+!fixtures/g4_candidate.log
+!fixtures/edge_cases.log
+!fixtures/raw_frames.log
+!fixtures/privacy.log
+
+# Local captures and analyzer output may contain personal data.
+/results/
+*.csv
+report.json
+summary.txt
