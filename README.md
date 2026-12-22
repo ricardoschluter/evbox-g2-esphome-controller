@@ -18,6 +18,16 @@ ESPHome-based replacement/emulation controller for an EVBox G2 charge point usin
   - energy
   - estimated solar surplus share
 
+## Offline log analysis
+
+Use the [Python log analyzer](tools/log_analyzer/README.md) to compare saved ESPHome RX/TX logs, inspect configuration and check meter readings against the physical display. Python 3.10+ is the only dependency.
+
+```sh
+python tools/log_analyzer/evbox_log_analyzer.py analyze tools/log_analyzer/fixtures/g2_session.log --out tools/log_analyzer/results/demo
+```
+
+The [test plan](tools/log_analyzer/TESTPLAN.md) explains what to capture and how to remove identifiers before sharing. Command `26` lengths suggest a protocol variant. The experimental `G3/G4-like` label cannot distinguish G3 from G4 or confirm model support.
+
 ## Charging modes
 
 The controller uses a single `EVBox Charging Mode` selector as the main start-control mechanism.
